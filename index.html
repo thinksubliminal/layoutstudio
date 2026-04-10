@@ -348,9 +348,10 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 
 /* Mobile responsive styles */
 @media (max-width:768px){
-  .app{flex-direction:column;}
-  .left{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:auto;overflow-y:visible;}
-  .right{flex:1;overflow-y:auto;}
+  body{height:auto;overflow:auto;}
+  .app{flex-direction:column;overflow:visible;}
+  .left{width:100%;border-right:none;border-bottom:1px solid var(--border);overflow-y:visible;flex-shrink:0;}
+  .right{flex:1;overflow-y:visible;}
   .vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:16px;}
   .vcanvas{height:auto;}
 }
@@ -373,7 +374,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
   <div class="left">
     <div class="section">
       <div class="slabel" style="font-weight:600;color:var(--text);">Artboard</div>
-      <div style="display:flex;flex-direction:column;gap:0;">
+      <div style="display:flex;flex-direction:column;gap:3px;">
 
         <!-- SINGLE PAGE -->
         <div class="out-row">

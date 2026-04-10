@@ -220,10 +220,11 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 .stepper-input.disabled{opacity:0.35;background:#ccc;cursor:not-allowed;}
 #ep-single-wrap{transition:opacity 0.2s;}
 #ep-spread-wrap{transition:opacity 0.2s;}
-#ep-single-wrap[style*="opacity: 0.35"] .stepper-btn,
-#ep-spread-wrap[style*="opacity: 0.35"] .stepper-btn,
-#ep-single-wrap[style*="opacity: 0.35"] .stepper-input,
-#ep-spread-wrap[style*="opacity: 0.35"] .stepper-input{pointer-events:none;}
+#ep-single-wrap.dimmed,
+#ep-spread-wrap.dimmed{opacity:0.35;pointer-events:none;}
+#ep-single-wrap.dimmed .stepper-btn,
+#ep-spread-wrap.dimmed .stepper-btn{background:#aaa;}
+
 /* Remove spinner controls from number input */
 .stepper-input::-webkit-outer-spin-button,.stepper-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .stepper-input[type=number]{-moz-appearance:textfield;}
@@ -410,9 +411,9 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
     </div>
     <div class="layout-options-wrap locked" id="layout-options-wrap">
     <div class="section">
-      <div class="slabel" style="font-weight:600;color:var(--text);margin-bottom:16px;">Elements Per Page</div>
+      <div class="slabel" style="font-weight:600;color:var(--text);margin-bottom:16px;">Design Element Quantity</div>
       <div style="display:flex;flex-direction:column;gap:24px;">
-        <div id="ep-single-wrap" style="opacity:1;transition:opacity 0.2s;">
+        <div id="ep-single-wrap">
           <div class="stepper-wrap">
             <div class="stepper-label">Single Page</div>
             <div class="stepper-controls">
@@ -422,7 +423,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
             </div>
           </div>
         </div>
-        <div id="ep-spread-wrap" style="opacity:1;transition:opacity 0.2s;">
+        <div id="ep-spread-wrap">
           <div class="stepper-wrap">
             <div class="stepper-label">Spread</div>
             <div class="stepper-controls">
@@ -459,6 +460,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
         <div class="tetris-block"></div>
         <div class="tetris-block"></div>
       </div>
+      <div style="font-family:var(--font);font-weight:400;font-size:11px;color:#bbb;letter-spacing:0.08em;text-transform:uppercase;">Generate Some Inspiration</div>
     </div>
     <div class="loading" id="loading" style="display:none;">fetching images · building layouts</div>
     <div class="vgrid" id="vgrid" style="display:none;padding:24px;"></div>
@@ -496,9 +498,8 @@ function toggleOut(key,open){
   // Update element per page opacity based on what's enabled
   const singleWrap=document.getElementById('ep-single-wrap');
   const spreadWrap=document.getElementById('ep-spread-wrap');
-  if(singleWrap)singleWrap.style.opacity=enabled.single?'1':'0.35';
-  if(spreadWrap)spreadWrap.style.opacity=enabled.spread?'1':'0.35';
-}
+  if(singleWrap)singleWrap.classList.toggle('dimmed',!enabled.single);
+  if(spreadWrap)spreadWrap.classList.toggle('dimmed',!enabled.spread);}
 
 function stepValue(inputId,delta){
   const input=document.getElementById(inputId);
@@ -2388,7 +2389,8 @@ try{
   // Initialize elements per page opacity on page load
   const singleWrap=document.getElementById('ep-single-wrap');
   const spreadWrap=document.getElementById('ep-spread-wrap');
-  if(singleWrap)singleWrap.style.opacity='0.35';
+  if(singleWrap)singleWrap.classList.add('dimmed');
+  if(spreadWrap)spreadWrap.classList.add('dimmed');
   // Initialize layout animation pattern cycling - 12 patterns
   const layoutAnim=document.getElementById('layout-animation');
   if(layoutAnim){

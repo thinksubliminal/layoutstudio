@@ -7,13 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,opsz,wght@0,6..36,200;0,6..36,300;1,6..36,200;1,6..36,300&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{overflow-x:hidden;}
 :root{
   --bg:#f0f0f0;--panel:#e8e8e8;--surface:#fff;--surface2:#ddd;
   --border:#d4d4d4;--border2:#bbb;
   --text:#222;--muted:#777;--accent:#333;
   --font:'Inter',system-ui,sans-serif;--serif:'Cormorant Garamond',serif;
 }
-body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh;display:flex;flex-direction:column;font-size:12px;overflow:hidden;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh;display:flex;flex-direction:column;font-size:12px;overflow:hidden;-webkit-font-smoothing:antialiased;max-width:100%;overflow-x:hidden;}
 .topbar{height:60px;background:#333;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
 .topbar-dots{display:flex;gap:5px;margin-right:8px;}
 .topbar-dot{width:11px;height:11px;border-radius:50%;}
@@ -348,7 +349,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 
 /* Mobile responsive styles */
 @media (max-width:768px){
-  body{height:auto;overflow:auto;}
+  body{height:auto;overflow:auto;overflow-x:hidden;}
   .app{flex-direction:column;overflow:visible;}
   .left{width:100%;border-right:none;border-bottom:1px solid var(--border);overflow-y:visible;flex-shrink:0;}
   .right{flex:1;overflow-y:visible;}

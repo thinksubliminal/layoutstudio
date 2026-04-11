@@ -14,11 +14,11 @@
   --font:'Inter',system-ui,sans-serif;--serif:'Cormorant Garamond',serif;
 }
 body{background:var(--bg);color:var(--text);font-family:var(--font);height:100vh;display:flex;flex-direction:column;font-size:12px;overflow:hidden;-webkit-font-smoothing:antialiased;}
-.topbar{height:55px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
+.topbar{height:60px;background:#333;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
 .topbar-dots{display:flex;gap:5px;margin-right:8px;}
 .topbar-dot{width:11px;height:11px;border-radius:50%;}
-.logo{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-0.01em;}
-.logo span{font-weight:400;color:var(--muted);margin-left:6px;font-size:10px;}
+.logo{font-size:16px;font-weight:600;color:#f0f0f0;letter-spacing:-0.01em;}
+.logo span{font-weight:400;color:#aaa;margin-left:6px;font-size:10px;}
 .spacer{flex:1;}
 .gen-btn{background:var(--accent);color:#fff;border:none;border-radius:20px;padding:10px 0;font-family:var(--font);font-size:11px;font-weight:500;cursor:pointer;letter-spacing:0.04em;transition:background 0.15s;width:100%;}
 .gen-btn:hover{background:#111;}
@@ -262,7 +262,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 .toggle-arrow.open{transform:rotate(180deg);}
 .collapsible{overflow:hidden;transition:max-height 0.25s ease,opacity 0.2s ease;max-height:0;opacity:0;}
 .layout-options-wrap{transition:opacity 0.2s ease;}
-.layout-options-wrap.locked{opacity:1;}
+.layout-options-wrap.locked{opacity:0.35;pointer-events:none;}
 .layout-options-wrap .section-toggle{cursor:pointer;}
 .collapsible.open{max-height:1000px;opacity:1;}
 
@@ -278,9 +278,9 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 .out-expand.open{max-height:500px;opacity:1;padding:8px 0 6px 36px;}
 .out-expand .dim-row{margin-bottom:4px;}
 .out-expand .dim-input{width:52px;font-size:10px;padding:4px 6px;}
-.out-checkbox{width:14px;height:14px;border:0.5px solid var(--border2);border-radius:2px;background:var(--bg);cursor:pointer;appearance:none;flex-shrink:0;position:relative;transition:all 0.15s;}
+.out-checkbox{width:17px;height:17px;border:0.5px solid var(--border2);border-radius:3px;background:#fff;cursor:pointer;appearance:none;flex-shrink:0;position:relative;transition:all 0.15s;}
 .out-checkbox:checked{background:var(--text);border-color:var(--text);}
-.out-checkbox:checked::after{content:'';position:absolute;top:2px;left:4px;width:4px;height:7px;border:1.5px solid #fff;border-top:none;border-left:none;transform:rotate(45deg);}
+.out-checkbox:checked::after{content:'';position:absolute;top:2px;left:5px;width:5px;height:9px;border:1.5px solid #fff;border-top:none;border-left:none;transform:rotate(45deg);}
 .out-checkbox:hover{border-color:var(--text);}
 .bc-field{display:flex;flex-direction:column;gap:2px;margin-bottom:6px;}
 .bc-field label{font-size:9px;color:var(--muted);letter-spacing:0.06em;}
@@ -367,14 +367,14 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
 </head>
 <body>
 <div class="topbar">
-  <span class="logo">Layout Studio <span>editorial layout generator</span></span>
+  <span class="logo" onclick="location.reload()" style="cursor:pointer;">Layout Studio <span>editorial layout generator</span></span>
   <div class="spacer"></div>
 </div>
 <div class="app">
   <div class="left">
     <div class="section">
-      <div class="slabel" style="font-weight:600;color:var(--text);">Artboard</div>
-      <div style="display:flex;flex-direction:column;gap:3px;">
+      <div class="slabel" style="font-weight:600;color:var(--text);margin-bottom:10px;">Artboard</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
 
         <!-- SINGLE PAGE -->
         <div class="out-row">
@@ -461,7 +461,7 @@ select{border:1px solid var(--border2);border-radius:3px;padding:4px 6px;font-fa
         <div class="tetris-block"></div>
         <div class="tetris-block"></div>
       </div>
-      <div style="font-family:var(--font);font-weight:400;font-size:11px;color:#bbb;letter-spacing:0.08em;text-transform:uppercase;">Generate Some Inspiration</div>
+      <div style="font-family:var(--font);font-weight:400;font-size:11px;color:#333;letter-spacing:0.08em;text-transform:uppercase;">Generate Some <span style="font-weight:600;font-style:italic;">Inspiration</span></div>
     </div>
     <div class="loading" id="loading" style="display:none;">fetching images · building layouts</div>
     <div class="vgrid" id="vgrid" style="display:none;padding:24px;"></div>
@@ -763,12 +763,7 @@ function drawPageNum(ctx,W,H,color){}
 function el2draw(ctx,el,x,y,w,h,img){
   if(w<3||h<3)return;
   
-  // Draw shadow
   ctx.save();
-  ctx.shadowColor='rgba(0,0,0,0.12)';
-  ctx.shadowBlur=8;
-  ctx.shadowOffsetX=0;
-  ctx.shadowOffsetY=2;
   
   switch(el.type){
     case 'image':
@@ -1519,19 +1514,19 @@ async function drawVariation(canvas,layout,elements,images,isSpread=false){
   const W=canvas.width,H=canvas.height;
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
-  if(isSpread){ctx.save();ctx.strokeStyle='rgba(0,0,0,0.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.restore();}
+  if(isSpread){ctx.save();ctx.strokeStyle='rgba(0,0,0,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.restore();}
   const sorted=[...elements].sort((a,b)=>b.size-a.size);
+  const count=sorted.length;
   const minGap=4;
   const drawnRects=[];
+  let drawnCount=0;
+
   const de=(el,x,y,w,h)=>{
-    // Add minimum gap to prevent touching
+    // Only draw up to count elements
+    if(drawnCount>=count)return;
     let adjustedX=x,adjustedY=y,adjustedW=w,adjustedH=h;
-    
-    // Check for overlaps with previously drawn elements and adjust
     for(let rect of drawnRects){
-      // If this element would overlap, shift it
       if(!(x+w+minGap<rect.x||x-minGap>rect.x+rect.w||y+h+minGap<rect.y||y-minGap>rect.y+rect.h)){
-        // Overlap detected - shrink slightly to fit
         const shrink=minGap*2;
         adjustedW=Math.max(1,w-shrink);
         adjustedH=Math.max(1,h-shrink);
@@ -1539,11 +1534,28 @@ async function drawVariation(canvas,layout,elements,images,isSpread=false){
         adjustedY=y+shrink/2;
       }
     }
-    
     el2draw(ctx,el,adjustedX,adjustedY,adjustedW,adjustedH,images[el.id]);
     drawnRects.push({x:adjustedX,y:adjustedY,w:adjustedW,h:adjustedH});
+    drawnCount++;
   };
+
+  // Run the layout
   layout.draw(ctx,W,H,sorted,de);
+
+  // If layout drew fewer than count, fill remaining with a simple grid
+  if(drawnCount<count){
+    const remaining=sorted.slice(drawnCount);
+    const m=W*0.06,g=8;
+    const cols=Math.ceil(Math.sqrt(remaining.length));
+    const rows=Math.ceil(remaining.length/cols);
+    const cw=(W-m*2-(cols-1)*g)/cols;
+    const ch=(H-m*2-(rows-1)*g)/rows;
+    remaining.forEach((el,i)=>{
+      const c=i%cols,r=Math.floor(i/cols);
+      const x=m+c*(cw+g),y=m+r*(ch+g);
+      el2draw(ctx,el,x,y,cw,ch,images[el.id]);
+    });
+  }
 }
 
 
@@ -1872,47 +1884,31 @@ const BC_LAYOUTS=[
 function clearLayouts(){
   const grid=document.getElementById('vgrid');
   const empty=document.getElementById('empty');
+
+  // Always fully clear — reset favorites filter state too
+  globalFavoritesActive=false;
+
+  // Reset favorites button appearance
   const favoritesBtn=document.getElementById('favorites-btn');
-  
-  // Check if favorites filter is active and has liked layouts
-  if(favoritesBtn&&window.likedLayouts&&window.likedLayouts.size>0){
-    // Keep showing favorites - re-render them
-    if(grid){
-      const allCards=grid.querySelectorAll('[data-card-id]');
-      const likedCards=[];
-      allCards.forEach(card=>{
-        const cardId=card.getAttribute('data-card-id');
-        if(window.likedLayouts.has(cardId)){
-          likedCards.push(card);
-          card.style.display='flex';
-        }else{
-          card.style.display='none';
-        }
-      });
-      
-      // Show the favorites view
-      if(likedCards.length>0){
-        if(grid)grid.style.display='grid';
-        if(empty)empty.style.display='none';
-        // Keep Download All buttons visible
-        grid.querySelectorAll('div[style*="grid-column"]').forEach(container=>{
-          const btn=container.querySelector('button');
-          if(btn&&btn.textContent==='DOWNLOAD ALL'){
-            btn.style.display='block';
-          }
-        });
-      }else{
-        if(grid)grid.innerHTML='';
-        if(grid)grid.style.display='none';
-        if(empty)empty.style.display='flex';
-      }
-    }
-  }else{
-    // Clear everything as before
-    if(grid)grid.innerHTML='';
-    if(grid)grid.style.display='none';
-    if(empty)empty.style.display='flex';
+  if(favoritesBtn){
+    const favSvg=favoritesBtn.querySelector('svg');
+    if(favSvg){favSvg.style.fill='none';favSvg.style.stroke='currentColor';favSvg.style.color='inherit';}
   }
+
+  // Re-enable all controls
+  const genBtn=document.getElementById('gen-btn');
+  const clearBtn=document.getElementById('clear-btn');
+  if(genBtn){genBtn.classList.remove('disabled');genBtn.disabled=false;}
+  if(clearBtn){clearBtn.classList.remove('disabled');clearBtn.disabled=false;}
+  setSteppersDisabled(false);
+
+  // Restore artboard section
+  const artboardSection=document.querySelector('.left .section');
+  if(artboardSection){artboardSection.style.opacity='';artboardSection.style.pointerEvents='';}
+
+  // Clear the grid
+  if(grid){grid.innerHTML='';grid.style.display='none';}
+  if(empty)empty.style.display='flex';
 }
 
 // Global state for favorites filter across sessions
@@ -1952,6 +1948,9 @@ async function generate(){
   const epSpread=Math.max(1,Math.min(20,parseInt(document.getElementById('count-ep-spread')?.value)||3));
   const images={};
 
+  // Custom palette from user
+  const sessionPAL=['#102937','#124d54','#f9744b','#e1d9cf','#ededed','#102937','#124d54','#f9744b','#e1d9cf','#ededed','#102937','#124d54','#f9744b','#e1d9cf','#ededed','#102937','#124d54','#f9744b','#e1d9cf','#ededed'];
+
   // Build pure shape element lists — no images, no text, just colored blocks
   function makeEls(count){
     // Smart size distribution: creates visual hierarchy without thin rectangles
@@ -1972,7 +1971,7 @@ async function generate(){
     return Array.from({length:count},(_,i)=>({
       id:'e'+i,
       name:'',
-      color:PAL[i%PAL.length],
+      color:sessionPAL[i%sessionPAL.length],
       size:sizeFor(i,count),
       type:'block',
       kw:'',
@@ -1992,15 +1991,15 @@ async function generate(){
   const cH=220;let vn=0;
   function makeSep(label){
     const container=document.createElement('div');
-    container.style.cssText='display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin-bottom:12px;';
+    container.style.cssText='display:flex;align-items:flex-end;justify-content:space-between;grid-column:1/-1;margin-bottom:12px;border-bottom:0.5px solid var(--border);padding-bottom:8px;';
     
     const s=document.createElement('div');
     s.className='vsection-label';
     s.textContent=label.charAt(0).toUpperCase()+label.slice(1);
-    s.style.cssText='margin:0;padding:0;border-bottom:0.5px solid var(--border);flex:1;padding-bottom:8px;font-size:9px;letter-spacing:0.1em;color:var(--text);font-weight:600;text-transform:uppercase;';
+    s.style.cssText='margin:0;padding:0;font-size:9px;letter-spacing:0.1em;color:var(--text);font-weight:600;text-transform:uppercase;';
     
     const dlAllBtn=document.createElement('button');
-    dlAllBtn.style.cssText='border:none;border-bottom:0.5px solid var(--border);background:transparent;color:#999;cursor:pointer;font-size:9px;font-weight:600;letter-spacing:0.1em;padding:0;margin-left:12px;padding-bottom:8px;transition:all 0.15s;opacity:0.5;white-space:nowrap;display:none;';
+    dlAllBtn.style.cssText='border:none;background:transparent;color:#999;cursor:pointer;font-size:9px;font-weight:600;letter-spacing:0.1em;padding:0;transition:all 0.15s;opacity:0.5;white-space:nowrap;display:none;';
     dlAllBtn.textContent='DOWNLOAD ALL';
     dlAllBtn.onmouseover=()=>{dlAllBtn.style.opacity='1';};
     dlAllBtn.onmouseout=()=>{dlAllBtn.style.opacity='0.5';};
@@ -2114,7 +2113,7 @@ async function generate(){
     
     // Create button container for horizontal alignment (heart left, download right)
     const btnContainer=document.createElement('div');
-    btnContainer.style.cssText='display:flex;gap:8px;margin-top:-3px;align-items:center;justify-content:flex-end;';
+    btnContainer.style.cssText='display:flex;gap:13px;margin-top:-3px;align-items:center;justify-content:flex-end;';
     btnContainer.appendChild(heartBtn);
     btnContainer.appendChild(dlBtn);
     
@@ -2122,6 +2121,12 @@ async function generate(){
   }
   if(enabled.single){makeSep('Single Pages');for(let i=0;i<GEN_COUNT;i++)await addCard(shuffled[i%shuffled.length],false,sa,'single');}
   if(enabled.spread){makeSep('Spreads');for(let i=0;i<GEN_COUNT;i++)await addCard(shuffled[i%shuffled.length],true,spa,'spread');}
+
+  // On mobile, scroll to results
+  if(window.innerWidth<=768){
+    const right=document.querySelector('.right');
+    if(right){right.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
 
   // Initialize liked layouts set
   if(!window.likedLayouts)window.likedLayouts=new Set();
@@ -2186,6 +2191,9 @@ async function generate(){
           if(clearBtn){clearBtn.classList.add('disabled');clearBtn.disabled=true;}
           // Disable all stepper buttons
           setSteppersDisabled(true);
+          // Gray out artboard section
+          const artboardSection=document.querySelector('.left .section');
+          if(artboardSection){artboardSection.style.opacity='0.35';artboardSection.style.pointerEvents='none';}
         }
       }else{
         allCards.forEach(card=>card.style.display='flex');
@@ -2196,6 +2204,9 @@ async function generate(){
         }
         // Re-enable stepper buttons when exiting favorites
         setSteppersDisabled(false);
+        // Restore artboard section
+        const artboardSection=document.querySelector('.left .section');
+        if(artboardSection){artboardSection.style.opacity='';artboardSection.style.pointerEvents='';}
         // Hide Download All buttons
         grid.querySelectorAll('div[style*="grid-column"]').forEach(container=>{
           const btn=container.querySelector('button');
